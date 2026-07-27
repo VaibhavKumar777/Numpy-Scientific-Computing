@@ -1,13 +1,39 @@
+
 import science
 import numpy as np
 
-loaded = np.array([])
+dataset = np.array([])
 
 
 def value_error():
     print("Please enter a valid numeric value\n")
 
-
+def data_creator():
+    global dataset
+    try:
+                    shape = input("Please Enter Vector(v) or Matrix(m): ")
+                    check = True
+                    if shape.lower() == "m":
+                        shapes = []
+                        for _ in range(2):  # Assuming 2D matrix for simplicity
+                            try:
+                                shapes.append(int(input("Enter the shape one by one: ")))
+                            except ValueError:
+                                print("Enter integer only")
+                                check = False
+                                break
+                        if check:
+                            dataset = science.input_taker(tuple(shapes))
+                            return dataset
+                    elif shape.lower() == "v":
+                        try:
+                            dim = int(input("Enter the dimension of the vector: "))
+                            dataset = science.input_taker((dim,))
+                            return dataset
+                        except ValueError:
+                            value_error()
+    except ValueError:
+                    value_error()
 while True:
     try:
         choose = int(
@@ -19,33 +45,12 @@ while True:
         )
         if choose == 1:
             text = input("Please enter filename with extension: ")
-            loaded = science.load_data(text)
-            print(f"The dataset {text} is loaded\n")
+            dataset = science.load_data(text)
+            print(f"The dataset {text} is dataset\n")
             break
         elif choose == 2:
-            try:
-                shape = input("Please Enter Vector(v) or Matrix(m): ")
-                check = True
-                if shape.lower() == "m":
-                    shapes = []
-                    for _ in range(2):  # Assuming 2D matrix for simplicity
-                        try:
-                            shapes.append(int(input("Enter the shape one by one: ")))
-                        except ValueError:
-                            print("Enter integer only")
-                            check = False
-                            break
-                    if check:
-                        loaded = science.input_taker(tuple(shapes))
-                        break
-                elif shape.lower() == "v":
-                    try:
-                        dim = int(input("Enter the dimension of the vector: "))
-                        loaded = science.input_taker((dim,))
-                    except ValueError:
-                        value_error()
-            except ValueError:
-                value_error()
+            dataset = data_creator()
+            break
         elif choose == 3:
             try:
                 shape = input("Please Enter Vector(v) or Matrix(m): ")
@@ -57,12 +62,12 @@ while True:
                         except ValueError:
                             print("Enter integer only")
                             break
-                    loaded = np.random.randint(0, 100, size=tuple(shapes))
+                    dataset = np.random.randint(0, 100, size=tuple(shapes))
                     break
                 elif shape.lower() == "v":
                     try:
                         dim = int(input("Enter the dimension of the vector: "))
-                        loaded = np.random.randint(0, 100, size=(dim,))
+                        dataset = np.random.randint(0, 100, size=(dim,))
                         break
                     except ValueError:
                         value_error()
@@ -89,44 +94,51 @@ while True:
             )
         )
         if user == 1:
-            science.advance_array_manipulation(loaded)
+            result = science.advance_array_manipulation(dataset)
+            if result is not None:
+                print(f"Result:\n{result}\n")
         elif user == 2:
-            science.statistical_analysis(loaded)
+            mean, median, std_dev, variance, minimum, maximum = science.statistical_analysis(dataset)
+            if mean is not None:
+                print(f"Mean: {mean}\n")
+            if median is not None:
+                print(f"Median: {median}\n")
+            if std_dev is not None:
+                print(f"Standard Deviation: {std_dev}\n")
+            if variance is not None:
+                print(f"Variance: {variance}\n")
+            if minimum is not None:
+                print(f"Minimum: {minimum}\n")
+            if maximum is not None:
+                print(f"Maximum: {maximum}\n")
         elif user == 3:
-            try:
-                shape = input("Please Enter Vector(v) or Matrix(m): ")
-                check = True
-                if shape.lower() == "m":
-                    shapes = []
-                    for _ in range(2):  # Assuming 2D matrix for simplicity
-                        try:
-                            shapes.append(int(input("Enter the shape one by one: ")))
-                        except ValueError:
-                            print("Enter integer only")
-                            check = False
-                    if check:
-                        loaded2 = science.input_taker(tuple(shapes))
-                elif shape.lower() == "v":
-                    try:
-                        dim = int(input("Enter the dimension of the vector: "))
-                        loaded2 = science.input_taker((dim,))
-                    except ValueError:
-                        value_error()
-            except ValueError:
-                value_error()
-            result = science.linear_algebra_operations(loaded, loaded2)
-            print(f"Result:\n{result}\n")
+            dataset2 = data_creator()
+            result = science.linear_algebra_operations(dataset, dataset2)
+            if result is not None:
+                print(f"Result:\n{result}\n")
         elif user == 4:
-            science.numerical_computations(loaded)
+            dataset2 = data_creator()
+            result = science.numerical_computations(dataset, dataset2)
+            if result is not None:
+                print(f"Result:\n{result}\n")
         elif user == 5:
-            science.mathematical_calculations(loaded)
+            result = science.mathematical_calculations(dataset)
+            if result is not None:
+                print(f"Result:\n{result}\n")
         elif user == 6:
-            science.multidim_array_operations(loaded)
+            result = science.multidim_array_operations(dataset)
+            if result is not None:
+                print(f"Result:\n{result}\n")
         elif user == 7:
-            science.population_growth(initial=float(input("Enter the initial population: ")),
+            result = science.population_growth(initial=float(input("Enter the initial population: ")),
                 rate=float(input("Enter the growth rate (in percentage): ")),
                 years=float(input("Enter the number of years: ")),
                 step=float(input("Enter the time step: ")))
+            final, max_pop, min_pop, final_year = result
+            print(f"Final Population: {final}\n")
+            print(f"Maximum Population: {max_pop}\n")
+            print(f"Minimum Population: {min_pop}\n")
+            print(f"No. of Steps = {final_year}\n")
         elif user == 8:
             break
         else:

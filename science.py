@@ -76,12 +76,7 @@ def advance_array_manipulation(arr):
         print("Please enter a valid option\n")
 
 def statistical_analysis(arr):
-    print(f"Mean: {np.mean(arr)}\n")
-    print(f"Standard Deviation: {np.std(arr)}\n")
-    print(f"Variance: {np.var(arr)}\n")
-    print(f"Median: {np.median(arr)}\n")
-    print(f"Minimum: {np.min(arr)}\n")
-    print(f"Maximum: {np.max(arr)}\n")
+    return np.mean(arr), np.median(arr), np.std(arr), np.var(arr), np.min(arr), np.max(arr)
 def linear_algebra_operations(arr, arr2):
     print("Linear Algebra Operations\n")
     try:
@@ -102,6 +97,9 @@ def linear_algebra_operations(arr, arr2):
             result = np.linalg.det(arr)
             return result
         elif user == 3:
+            if arr.ndim != 2 or arr.shape[0] != arr.shape[1]:
+                print("Eigenvalues and Eigenvectors can only be calculated for square matrices.\n")
+                return
             result = np.linalg.eig(arr)
             return result
         elif user == 4:
@@ -117,12 +115,75 @@ def linear_algebra_operations(arr, arr2):
     except ValueError:
         print("Please enter a valid option\n")
 
-def numerical_computations(arr):
-    pass
-    
+def numerical_computations(arr,arr2):
+    try:
+        user = int(input("1. Gradient\n2. Histogram\n3. Correlation\n4. Covariance\n5. Euclidean Distance\n6. Exit\nPlease enter your choice: "))
+        if user == 1:
+            if arr.size < 2:
+                print("Gradient requires at least two data points.\n")
+                return
+            result = np.gradient(arr)
+            return result
+        elif user == 2:
+            counts,edges = np.histogram(arr, bins='auto')
+            print(f"Counts: {counts}\n")
+            print(f"Edges: {edges}\n")
+            return
+        elif user == 3:
+            if arr.shape != arr2.shape:
+                print("Correlation requires both arrays to have the same shape.\n")
+                return
+            result = np.corrcoef(arr, arr2)
+            return result
+        elif user == 4:
+            if arr.shape != arr2.shape:
+                print("Covariance requires both arrays to have the same shape.\n")
+                return
+            result = np.cov(arr, arr2)
+            return result
+        elif user == 5:
+            if arr.shape != arr2.shape:
+                print("Euclidean distance requires both arrays to have the same shape.\n")
+                return
+            result = np.linalg.norm(arr - arr2)
+            return result
+    except ValueError:
+        print("Please enter a valid option\n")
 
 def mathematical_calculations(arr):
-    pass
+    print("Mathematical Calculations\n")
+    try:
+        user = int(input("1. Trigonometric\n2. Square\n3. Cube\n4. Exponential\n5. Logarithm\n6. Exit\nPlease enter your choice: "))
+        if user == 1:
+            print("Trigonometric Functions\n")
+            try:
+                trig_choice = int(input("1. Sine\n2. Cosine\n3. Tangent\n4. Exit\nPlease enter your choice: "))
+                if trig_choice == 1:
+                    return np.sin(arr)
+                elif trig_choice == 2:
+                    return np.cos(arr)
+                elif trig_choice == 3:
+                    return np.tan(arr)
+                elif trig_choice == 4:
+                    return
+                else:
+                    print("Please enter a valid option\n")
+            except ValueError:
+                print("Please enter a valid option\n")
+        elif user == 2:
+            return np.square(arr)
+        elif user == 3:
+            return np.power(arr, 3)
+        elif user == 4:
+            return np.exp(arr)
+        elif user == 5:
+            return np.log(arr)
+        elif user == 6:
+            return
+        else:
+            print("Please enter a valid option\n")
+    except ValueError:
+        print("Please enter a valid option\n")
 
 def population_growth(initial,rate,years,step):
     final_year = years/step
@@ -142,15 +203,45 @@ def population_growth(initial,rate,years,step):
     final = arr[-1,-1]
     max_pop = np.max(arr[:,1])
     min_pop = np.min(arr[:,1])
-    print(f"Final Population: {final}\n")
-    print(f"Maximum Population: {max_pop}\n")
-    print(f"Minimum Population: {min_pop}\n")
-    print(f"No. of Steps = {final_year-1}")
+    return final, max_pop, min_pop, final_year-1
 
 def multidim_array_operations(arr):
     print("Multidimensional Array Operations\n")
     try:
         user = int(input("1. Axis-wise Sum\n2. Axis Wise mean\n3. Row operations\n4. Column Operation\n5. Expanding Dimensions\n6. Exit\nPlease enter your choice: "))
-
+        if user == 1:
+            try:
+                axis = int(input("Enter the axis (0 for rows, 1 for columns): "))
+                return np.sum(arr, axis=axis)
+            except ValueError:
+                print("Invalid axis provided.\n")
+        elif user == 2:
+            try:
+                axis = int(input("Enter the axis (0 for rows, 1 for columns): "))
+                return np.mean(arr, axis=axis)
+            except ValueError:
+                print("Invalid axis provided.\n")
+        elif user == 3:
+            try:
+                row_index = int(input("Enter the row index: "))
+                return arr[row_index]
+            except IndexError:
+                print("Row index out of bounds.\n")
+        elif user == 4:
+            try:
+                col_index = int(input("Enter the column index: "))
+                return arr[:, col_index]
+            except IndexError:
+                print("Column index out of bounds.\n")
+        elif user == 5:
+            try:
+                axis = int(input("Enter the axis to expand (0 for rows, 1 for columns): "))
+                return np.expand_dims(arr, axis=axis)
+            except ValueError:
+                print("Invalid axis provided.\n")
+        elif user == 6:
+            return
+        else:
+            print("Please enter a valid option\n")
     except ValueError:
         print("Please enter a valid option\n")
