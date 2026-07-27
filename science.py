@@ -1,6 +1,5 @@
 import numpy as np
 
-data = np.array([])
 def load_data(text):
     try:
         data = np.loadtxt(text,delimiter=",")
@@ -36,6 +35,9 @@ def advance_array_manipulation(arr):
         if user == 1:
             try:
                 new_shape = tuple(map(int,input("Enter the new shape (e.g., 2 3 for a 2x3 matrix): ").split()))
+                if np.prod(new_shape) != arr.size:
+                    print("The new shape is not compatible with the original array size.\n")
+                    return
                 reshaped_arr = arr.reshape(new_shape)
                 return reshaped_arr
             except ValueError:
@@ -104,7 +106,11 @@ def linear_algebra_operations(arr, arr2):
             return result
         elif user == 4:
             try:
-                print(np.linalg.inv(arr))
+                if arr.ndim != 2 or arr.shape[0] != arr.shape[1]:
+                    print("Inverse can only be calculated for square matrices.\n")
+                    return
+                result = np.linalg.inv(arr)
+                return result
             except np.linalg.LinAlgError:
                 print("The determinant is zero therefore no inverse possible\n")
         elif user == 5:
@@ -177,6 +183,9 @@ def mathematical_calculations(arr):
         elif user == 4:
             return np.exp(arr)
         elif user == 5:
+            if np.any(arr <= 0):
+                print("Logarithm is not defined for non-positive values.\n")
+                return
             return np.log(arr)
         elif user == 6:
             return
@@ -186,6 +195,12 @@ def mathematical_calculations(arr):
         print("Please enter a valid option\n")
 
 def population_growth(initial,rate,years,step):
+    if step <= 0:
+        print("Step must be a positive number.\n")
+        return
+    if years <= 0:
+        print("Years must be a positive number.\n")
+        return
     final_year = years/step
     final_year = int(final_year) + 1
     arr = np.zeros((final_year,2))
@@ -215,6 +230,8 @@ def multidim_array_operations(arr):
                 return np.sum(arr, axis=axis)
             except ValueError:
                 print("Invalid axis provided.\n")
+            except IndexError:
+                print("Axis index out of bounds.\n")
         elif user == 2:
             try:
                 axis = int(input("Enter the axis (0 for rows, 1 for columns): "))
@@ -239,9 +256,14 @@ def multidim_array_operations(arr):
                 return np.expand_dims(arr, axis=axis)
             except ValueError:
                 print("Invalid axis provided.\n")
+            except IndexError:
+                print("Axis index out of bounds.\n")
         elif user == 6:
             return
         else:
             print("Please enter a valid option\n")
     except ValueError:
         print("Please enter a valid option\n")
+
+if __name__ == "__main__":
+    print("This module is intended to be imported and used in another script, not run directly.")

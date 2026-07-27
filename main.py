@@ -9,7 +9,6 @@ def value_error():
     print("Please enter a valid numeric value\n")
 
 def data_creator():
-    global dataset
     try:
                     shape = input("Please Enter Vector(v) or Matrix(m): ")
                     check = True
@@ -46,10 +45,16 @@ while True:
         if choose == 1:
             text = input("Please enter filename with extension: ")
             dataset = science.load_data(text)
-            print(f"The dataset {text} is dataset\n")
+            if dataset is None:
+                print("Failed to load dataset. Please check the filename and try again.\n")
+                continue
+            print(f"The dataset {text} is loaded\n")
             break
         elif choose == 2:
             dataset = data_creator()
+            if dataset is None:
+                print("Failed to create dataset. Please try again.\n")
+                continue
             break
         elif choose == 3:
             try:
@@ -62,6 +67,9 @@ while True:
                         except ValueError:
                             print("Enter integer only")
                             break
+                    if any(dim <= 0 for dim in shapes):
+                        print("Shape dimensions must be positive integers.\n")
+                        continue
                     dataset = np.random.randint(0, 100, size=tuple(shapes))
                     break
                 elif shape.lower() == "v":
@@ -98,6 +106,9 @@ while True:
             if result is not None:
                 print(f"Result:\n{result}\n")
         elif user == 2:
+            if dataset.size == 0:
+                print("Dataset is empty. Please load or create a dataset first.\n")
+                continue 
             mean, median, std_dev, variance, minimum, maximum = science.statistical_analysis(dataset)
             if mean is not None:
                 print(f"Mean: {mean}\n")
@@ -134,11 +145,13 @@ while True:
                 rate=float(input("Enter the growth rate (in percentage): ")),
                 years=float(input("Enter the number of years: ")),
                 step=float(input("Enter the time step: ")))
-            final, max_pop, min_pop, final_year = result
-            print(f"Final Population: {final}\n")
-            print(f"Maximum Population: {max_pop}\n")
-            print(f"Minimum Population: {min_pop}\n")
-            print(f"No. of Steps = {final_year}\n")
+            if result is not None:
+                final, max_pop, min_pop, final_year = result
+                print(f"Final Population: {final}\n")
+                print(f"Maximum Population: {max_pop}\n")
+                print(f"Minimum Population: {min_pop}\n")
+                print(f"No. of Steps = {final_year}\n")
+            
         elif user == 8:
             break
         else:
